@@ -32,25 +32,52 @@
       height: auto;
     }
 
-    .welcome {
+    .wordmark {
+      display: flex;
+      align-items: baseline;
       color: #fff;
       font-family: BebasNeue, sans-serif;
       font-size: clamp(36px, 9vw, 80px);
       line-height: 1;
       text-align: center;
     }
+
+    .suffix {
+      color: #00aff0;
+    }
   </style>
 </head>
 <body>
   <main>
     <img src="img/atomeq_symbol_logo_white.png" alt="Tapestry logo">
-    <div class="welcome">Tapestry</div>
+    <div class="wordmark"><span class="welcome">Tapestry</span><span class="suffix">D</span></div>
   </main>
   <script src="js/jquery-1.9.0.min.js"></script>
   <script src="js/jquery.lettering.js"></script>
   <script src="js/jquery.textillate.js"></script>
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var suffix = $('.suffix').css('visibility', 'hidden');
+
+      $('.welcome').on('animationend', '.char8', function (event) {
+        if (event.originalEvent.animationName === 'fadeInRight') {
+          setTimeout(function () {
+            suffix.css('visibility', 'visible').addClass('animated fadeInRight');
+          }, 800);
+        }
+      }).on('animationstart', '.char1', function (event) {
+        if (event.originalEvent.animationName === 'fadeOutLeft') {
+          suffix.addClass('animated fadeOutLeft');
+        }
+      });
+
+      suffix.on('animationend', function (event) {
+        if (event.originalEvent.animationName === 'fadeOutLeft') {
+          suffix.css('visibility', 'hidden');
+        }
+        suffix.removeClass('animated fadeInRight fadeOutLeft');
+      });
+
       $('.welcome').textillate({
         loop: true,
         minDisplayTime: 30000,
